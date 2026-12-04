@@ -1,0 +1,13 @@
+import register from './register/route.mjs';
+import login from './login/route.mjs';
+import me from './me/route.mjs';
+import logout from './logout/route.mjs';
+import listPets from './listPets/route.mjs';
+import createPet from './createPet/route.mjs';
+import listServices from './listServices/route.mjs';
+import listAvailability from './listAvailability/route.mjs';
+import createAppointment from './createAppointment/route.mjs';
+import listAppointments from './listAppointments/route.mjs';
+import staffAppointments from './staffAppointments/route.mjs';
+import updateStatus from './updateStatus/route.mjs';
+export const routes=[register,login,me,logout,listPets,createPet,listServices,listAvailability,createAppointment,listAppointments,staffAppointments,updateStatus];

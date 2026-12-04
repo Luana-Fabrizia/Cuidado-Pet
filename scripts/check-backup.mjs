@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import { DatabaseSync,backup } from 'node:sqlite';
+import { randomUUID } from 'node:crypto';
+import { resolve } from 'node:path';
+import { mkdir,writeFile } from 'node:fs/promises';
+import { openDatabase } from '../apps/api/src/db.mjs';
+const dir=resolve('artifacts/local/backup-'+randomUUID());await mkdir(dir,{recursive:true});const source=openDatabase(resolve(dir,'source.sqlite'));
+source.prepare('INSERT INTO users VALUES(?,?,?,?,?)').run('fixture','Backup Fixture','backup@teste.pet','hash-ficticio','tutor');
+await backup(source,resolve(dir,'restored.sqlite'));source.close();
+const restored=new DatabaseSync(resolve(dir,'restored.sqlite'),{readOnly:true});assert.equal(restored.prepare('PRAGMA integrity_check').get().integrity_check,'ok');assert.equal(restored.prepare('SELECT name FROM users WHERE id=?').get('fixture').name,'Backup Fixture');restored.close();
+await mkdir('docs/atividade-4/evidencias',{recursive:true});await writeFile('docs/atividade-4/evidencias/backup.json',JSON.stringify({passed:true,checks:['backup online SQLite','abertura independente do arquivo restaurado','integridade ok','registro preservado']},null,2)+'\n');console.log('Backup e restauração em banco isolado passaram.');

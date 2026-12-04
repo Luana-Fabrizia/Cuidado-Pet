@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "checks": [
+    "backup online SQLite",
+    "abertura independente do arquivo restaurado",
+    "integridade ok",
+    "registro preservado"
+  ]
+}

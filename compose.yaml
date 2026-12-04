@@ -22,6 +22,7 @@ services:
     environment:
       NODE_ENV: development
       WEB_ORIGIN: http://localhost:3000
+      TRUST_PROXY: "1"
       DATABASE_PATH: /app/data/cuidado-pet.sqlite
       DEMO_STAFF_EMAIL: ${DEMO_STAFF_EMAIL:-funcionario@cuidado.pet}
       DEMO_STAFF_PASSWORD: ${DEMO_STAFF_PASSWORD:-}

@@ -77,5 +77,8 @@ Os testes de API criam bancos isolados em `artifacts/local/`. Testes de navegado
 - [Protótipo HTML](design/prototipo.html) e [Figma original](https://www.figma.com/design/xYH8PBnOlPpn6YOKzXcxWI/Cuidado-Pet---Prot%C3%B3tipo?node-id=2-284).
 - [Contrato da API](docs/atividade-2/API.md).
 - [Comparação das interfaces](docs/atividade-3/COMPARACAO.md).
+- [Arquitetura](docs/atividade-4/ARQUITETURA.md), [segurança](docs/atividade-4/SEGURANCA.md) e [publicação/recuperação](docs/atividade-4/DEPLOY.md).
+
+Para gerar credenciais fictícias próprias sem sobrescrever um `.env` existente: `node scripts/create-demo-env.mjs`. Consulte o arquivo local para entrar como funcionário ou tutor de demonstração. Os valores não são incluídos no Git. Backup: `pnpm backup`; teste de restauração isolada: `pnpm test:backup`.
 
 As licenças de dependências são as declaradas por seus respectivos projetos. A autoria e as condições de uso da logo recebida ainda devem ser confirmadas. O código desta entrega não atribui licença à logo.

@@ -1,0 +1,29 @@
+name: Publicar imagens versionadas
+on:
+  push:
+    tags: ['etapa-4', 'etapa-5']
+    branches: ['codex/atividades-integrador']
+permissions:
+  contents: read
+  packages: write
+jobs:
+  image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        component: [api, web-next]
+    steps:
+      - uses: actions/checkout@v6
+      - name: Autenticar no GHCR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_ACTOR: ${{ github.actor }}
+        run: printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GH_ACTOR" --password-stdin
+      - name: Construir e publicar por SHA
+        env:
+          COMPONENT: ${{ matrix.component }}
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}-${COMPONENT}:${GITHUB_SHA}"
+          docker build --build-arg API_ORIGIN=http://api.railway.internal:3001 -f "apps/${COMPONENT}/Dockerfile" -t "$image" .
+          docker push "$image"

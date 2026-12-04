@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "uid": 1000,
+  "gid": 1000,
+  "written": true,
+  "scope": "Entrada do contêiner com UID 0, volume tmpfs root-owned, processo Node reduzido para UID não-root antes de executar."
+}

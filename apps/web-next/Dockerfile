@@ -4,6 +4,7 @@ RUN npm install -g pnpm@11.25.0
 COPY package.json pnpm-lock.yaml ./
 RUN pnpm install --frozen-lockfile
 COPY apps/web-next ./apps/web-next
+COPY scripts/next.mjs ./scripts/next.mjs
 ARG API_ORIGIN=http://api:3001
 ENV API_ORIGIN=$API_ORIGIN NEXT_TELEMETRY_DISABLED=1
 RUN pnpm build:web
