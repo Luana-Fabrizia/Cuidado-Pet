@@ -1,0 +1,19 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    ports:
+      - "127.0.0.1:3001:3001"
+    environment:
+      NODE_ENV: development
+      DATABASE_PATH: /app/data/cuidado-pet.sqlite
+      DEMO_STAFF_EMAIL: ${DEMO_STAFF_EMAIL:-funcionario@cuidado.pet}
+      DEMO_STAFF_PASSWORD: ${DEMO_STAFF_PASSWORD:-}
+      DEMO_TUTOR_EMAIL: ${DEMO_TUTOR_EMAIL:-tutor@cuidado.pet}
+      DEMO_TUTOR_PASSWORD: ${DEMO_TUTOR_PASSWORD:-}
+    volumes:
+      - pet-data:/app/data
+    restart: unless-stopped
+volumes:
+  pet-data:

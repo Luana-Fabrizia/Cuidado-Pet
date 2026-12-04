@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "implementation": "vanilla",
+  "checks": [
+    "cadastro e login reais",
+    "pet persistido",
+    "agendamento pela API",
+    "funcionário inicia e finaliza",
+    "tutor visualiza pronto",
+    "falha da API e recuperação",
+    "mobile sem overflow",
+    "sessão após recarregar",
+    "sem erros JavaScript"
+  ]
+}

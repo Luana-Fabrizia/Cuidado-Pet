@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "checks": [
+    "imagem construída pelo Dockerfile",
+    "health check saudável",
+    "cadastro e login no contêiner",
+    "pet e sessão persistem após recriar contêiner"
+  ],
+  "dataVolume": "pet-data preservado"
+}

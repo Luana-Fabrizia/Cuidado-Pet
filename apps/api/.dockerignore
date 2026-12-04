@@ -1,0 +1,4 @@
+# O build usa o contexto da raiz e o .dockerignore da raiz.
+node_modules
+.env
+data
