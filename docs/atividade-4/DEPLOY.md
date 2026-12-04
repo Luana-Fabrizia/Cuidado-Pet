@@ -4,7 +4,13 @@
 
 Projeto Cuidado Pet, ambiente production, dois serviços em contêineres e volume `pet-data` de 500 MB. O serviço `api` usa `apps/api/Dockerfile`; o `web` usa `apps/web-next/Dockerfile`. Ambos têm health check em `/health`. O repositório fica na raiz do contexto de build.
 
-O domínio reservado para a interface é `https://web-production-49392ed8.up.railway.app`. A reserva de domínio não comprova uma aplicação publicada; a verificação remota será registrada nas evidências após o deploy.
+A interface está publicada em `https://web-production-49392ed8.up.railway.app`, com teste HTTPS registrado em `evidencias/publicacao.json`.
+
+## Publicação realizada
+
+A implantação foi concluída com imagens públicas do GHCR fixadas por digest, geradas pelo workflow do commit `976838081bdd2260e99dc90c7eace0435d893976`. A opção por imagem reutiliza os contêineres verificados; os serviços em produção não fazem build automático ao receber um novo commit no repositório. Para atualizar, publicar outra imagem e alterar o digest no Railway, ou conectar a fonte GitHub com configuração de build adequada.
+
+O teste HTTPS completo e a persistência de pet e sessão após republicar a API passaram. Consulte `evidencias/publicacao.json`, `persistencia-cloud.json` e `infraestrutura.json`. API e interface estão online, sem falhas recentes no status coletado. A conta não tem RailQL habilitado e o painel requer sessão própria; não foi feita alteração de plano para consultar logs/métricas. O formato de logs e um snapshot de métricas foram verificados em contêiner local de produção, identificados em `observabilidade-local.json`.
 
 | Serviço | Variáveis principais sem segredos |
 |---|---|

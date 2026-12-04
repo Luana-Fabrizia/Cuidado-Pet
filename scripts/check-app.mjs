@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile, copyFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { createApp } from '../apps/api/src/app.mjs';
 import { seed } from '../apps/api/src/seed.mjs';
@@ -14,11 +14,14 @@ const next=process.env.UI_MODE==='next',url=view=>next?`/${view==='home'?'':view
 const output=process.env.UI_EVIDENCE_DIR||'docs/atividade-2/evidencias';
 const browser=await browserRuntime();
 try{
-  const context=await browser.newContext({viewport:{width:1440,height:1000}}),page=await context.newPage(),errors=[];
+  const context=await browser.newContext({viewport:{width:1440,height:1000},...(process.env.RECORD_VIDEO?{recordVideo:{dir:resolve('artifacts/local/videos'),size:{width:1280,height:900}}}:{})}),page=await context.newPage(),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base+url('register'));
   await page.getByLabel('Seu nome',{exact:true}).fill('Ana Tutora');
   await page.getByLabel('E-mail',{exact:true}).fill(address);
+  await page.getByLabel('E-mail',{exact:true}).focus();
+  await page.keyboard.press('Tab');
+  assert.equal(await page.getByLabel('Senha',{exact:true}).evaluate(el=>el===document.activeElement),true);
   await page.getByLabel('Senha',{exact:true}).fill(password);
   await page.getByRole('button',{name:'Criar conta',exact:true}).click();
   await page.getByRole('button',{name:'Entrar',exact:true}).waitFor();
@@ -49,6 +52,7 @@ try{
   await staff.getByRole('button',{name:'Iniciar atendimento'}).click();
   await staff.getByRole('button',{name:'Marcar como pronto'}).click();
   await staff.getByText('Pronto para retirada',{exact:true}).waitFor();
+  if(process.env.RECORD_VIDEO)await staff.screenshot({path:output+'/agenda-funcionario.png',fullPage:true});
   await page.getByRole('button',{name:'Atualizar agendamentos'}).click();
   await page.getByText('Seu pet está pronto!',{exact:false}).waitFor();
   await page.screenshot({path:output+'/pet-pronto.png',fullPage:true});
@@ -65,6 +69,7 @@ try{
   await page.screenshot({path:output+'/home-mobile.png',fullPage:true});
   await page.reload();await page.getByRole('heading',{name:'Como podemos cuidar hoje?'}).waitFor();
   assert.deepEqual(errors,[]);
-  const result={passed:true,implementation:next?'next':'vanilla',checks:['cadastro e login reais','pet persistido','agendamento pela API','funcionário inicia e finaliza','tutor visualiza pronto','falha da API e recuperação','mobile sem overflow','sessão após recarregar','sem erros JavaScript']};
+  if(process.env.RECORD_VIDEO){const video=page.video();await context.close();await copyFile(await video.path(),output+'/demonstracao.webm');}
+  const result={passed:true,implementation:next?'next':'vanilla',checks:['cadastro e login reais','pet persistido','agendamento pela API','funcionário inicia e finaliza','tutor visualiza pronto','falha da API e recuperação','mobile sem overflow','sessão após recarregar','navegação por teclado entre campos','sem erros JavaScript']};
   await writeFile(output+'/verificacao.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));
 }finally{await browser.close();await new Promise(r=>server.close(r));db.close();}

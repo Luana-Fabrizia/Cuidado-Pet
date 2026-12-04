@@ -1,5 +1,7 @@
 # 🐾 Cuidado Pet — Documentação do Trabalho
 
+Estado técnico da entrega: [aplicação publicada, evidências e pendências](STATUS_ENTREGA.md).
+
 Acompanhamento: [planejamento geral](PLANEJAMENTO_GERAL.md). Pesquisa revisada: [fontes e comparação](docs/atividade-1/PESQUISA.md). Identidade: [origem e contraste](docs/atividade-1/IDENTIDADE.md). Protótipo alternativo navegável: [abrir HTML](design/prototipo.html). Validações externas: [roteiro e pendências](docs/atividade-1/VALIDACAO.md).
 
 O MVP desta entrega prioriza cadastro, pets, agendamento e atendimento até o aviso de pet pronto. Loja, adoção e administração avançada são evoluções. Next.js será introduzido na atividade 3; a atividade 2 usa HTML, CSS e JavaScript. As caixas dos requisitos abaixo representam implementação, não apenas documentação.
@@ -49,9 +51,9 @@ Pesquisar tecnologias que possam ser utilizadas no desenvolvimento do **Cuidado 
 
 | Status | Framework | Uso possível no projeto | Vantagens | Limitações | Licença | Fonte oficial | Data da consulta |
 |---|---|---|---|---|---|---|---|
-| ⬜ | Next.js | Estruturar a aplicação web com React | Roteamento, renderização e estrutura para aplicações completas | Possui mais conceitos e convenções que React isoladamente | MIT | [https://nextjs.org/](https://nextjs.org/) | 04/10/26|
-| ⬜ | Angular | Construção estruturada da interface web | Framework completo, arquitetura definida e várias ferramentas integradas | Curva de aprendizado maior | MIT | [https://angular.dev/](https://angular.dev/) |  04/10/26|
-| ⬜ | Vue | Construção progressiva da interface | Flexível, componentizado e relativamente simples de aprender | Ecossistema menor em algumas áreas | MIT | [https://vuejs.org/](https://vuejs.org/) |  04/10/26 |
+| ✅ | Next.js | Estruturar a aplicação web com React | Roteamento, renderização e estrutura para aplicações completas | Possui mais conceitos e convenções que React isoladamente | MIT | [https://nextjs.org/](https://nextjs.org/) | 04/10/26|
+| ✅ | Angular | Construção estruturada da interface web | Framework completo, arquitetura definida e várias ferramentas integradas | Curva de aprendizado maior | MIT | [https://angular.dev/](https://angular.dev/) |  04/10/26|
+| ✅ | Vue | Construção progressiva da interface | Flexível, componentizado e relativamente simples de aprender | Ecossistema menor em algumas áreas | MIT | [https://vuejs.org/](https://vuejs.org/) |  04/10/26 |
 
 ### Escolha inicial
 
@@ -66,22 +68,22 @@ Pesquisar tecnologias que possam ser utilizadas no desenvolvimento do **Cuidado 
 
 | Status | Biblioteca | Uso possível no projeto | Vantagens | Limitações | Licença | Fonte oficial | Data da consulta |
 |---|---|---|---|---|---|---|---|
-| ⬜ | React | Construção de componentes de interface | Componentização e grande ecossistema | Não define sozinho toda a arquitetura da aplicação | MIT | [https://react.dev/](https://react.dev/) | 04/10/26 |
-| ⬜ | React Hook Form | Formulários | Simplifica controle de formulários | Específica para React | MIT | [https://react-hook-form.com/](https://react-hook-form.com/) | 04/10/26 |
-| ⬜ | Zod | Validação de dados | Regras reutilizáveis e integração com TypeScript | Adiciona outra dependência | MIT | [https://zod.dev/](https://zod.dev/) | 04/10/26|
-| ⬜ | TanStack Query | Comunicação e sincronização com API | Cache, estados de carregamento e atualização de dados | Pode ser excessiva em projetos muito simples | MIT | [https://tanstack.com/query/latest](https://tanstack.com/query/latest) | 04/10/26|
-| ⬜ | Axios | Requisições HTTP | API simples e popular | `fetch` nativo pode atender casos simples | MIT | [https://axios.rest/](https://axios.rest/) | 04/10/26 |
-| ⬜ | FullCalendar Standard | Agenda e calendário | Facilita visualização de datas, horários e eventos | Recursos Premium têm outra licença | MIT (Standard) | [https://fullcalendar.io/](https://fullcalendar.io/) | 04/10/26 |
-| ⬜ | date-fns | Datas e horários | Modular e focada em operações com datas | Exige padronização do uso no projeto | MIT | [https://date-fns.org/](https://date-fns.org/) | 04/10/26|
-| ⬜ | Chart.js | Gráficos administrativos | Simples para dashboards | Não é essencial no primeiro MVP | MIT | [https://www.chartjs.org/](https://www.chartjs.org/) | 04/10/26|
-| ⬜ | Lucide | Ícones | Leve e consistente | Atua somente na parte visual | ISC | [https://lucide.dev/](https://lucide.dev/) | 04/10/26 |
-| ⬜ | Zustand | Estado global | Simples e leve | Pode ser desnecessária se houver pouco estado global | MIT | [https://zustand-demo.pmnd.rs/](https://zustand-demo.pmnd.rs/) | 04/10/26|
+| ✅ | React | Construção de componentes de interface | Componentização e grande ecossistema | Não define sozinho toda a arquitetura da aplicação | MIT | [https://react.dev/](https://react.dev/) | 04/10/26 |
+| ✅ | React Hook Form | Formulários | Simplifica controle de formulários | Específica para React | MIT | [https://react-hook-form.com/](https://react-hook-form.com/) | 04/10/26 |
+| ✅ | Zod | Validação de dados | Regras reutilizáveis e integração com TypeScript | Adiciona outra dependência | MIT | [https://zod.dev/](https://zod.dev/) | 04/10/26|
+| ✅ | TanStack Query | Comunicação e sincronização com API | Cache, estados de carregamento e atualização de dados | Pode ser excessiva em projetos muito simples | MIT | [https://tanstack.com/query/latest](https://tanstack.com/query/latest) | 04/10/26|
+| ✅ | Axios | Requisições HTTP | API simples e popular | `fetch` nativo pode atender casos simples | MIT | [https://axios.rest/](https://axios.rest/) | 04/10/26 |
+| ✅ | FullCalendar Standard | Agenda e calendário | Facilita visualização de datas, horários e eventos | Recursos Premium têm outra licença | MIT (Standard) | [https://fullcalendar.io/](https://fullcalendar.io/) | 04/10/26 |
+| ✅ | date-fns | Datas e horários | Modular e focada em operações com datas | Exige padronização do uso no projeto | MIT | [https://date-fns.org/](https://date-fns.org/) | 04/10/26|
+| ✅ | Chart.js | Gráficos administrativos | Simples para dashboards | Não é essencial no primeiro MVP | MIT | [https://www.chartjs.org/](https://www.chartjs.org/) | 04/10/26|
+| ✅ | Lucide | Ícones | Leve e consistente | Atua somente na parte visual | ISC | [https://lucide.dev/](https://lucide.dev/) | 04/10/26 |
+| ✅ | Zustand | Estado global | Simples e leve | Pode ser desnecessária se houver pouco estado global | MIT | [https://zustand-demo.pmnd.rs/](https://zustand-demo.pmnd.rs/) | 04/10/26|
 
 ### Bibliotecas escolhidas inicialmente
 
-- [ ] React
+- [x] React
 - [ ] React Hook Form
-- [ ] Zod
+- [x] Zod
 - [ ] TanStack Query
 - [ ] Axios
 - [ ] FullCalendar
@@ -255,26 +257,26 @@ organização e tecnologia, evitando uma aparência excessivamente infantil.
 
 A identidade deverá ser aplicada em:
 
-- [ ] Logo
-- [ ] Tela de login
-- [ ] Cabeçalho
-- [ ] Botões
-- [ ] Cards de serviços
-- [ ] Calendário
+- [x] Logo
+- [x] Tela de login
+- [x] Cabeçalho
+- [x] Botões
+- [x] Cards de serviços
+- [x] Calendário
 - [ ] Produtos
 - [ ] Área administrativa
-- [ ] Protótipo mobile
-- [ ] Protótipo desktop
+- [x] Protótipo mobile
+- [x] Protótipo desktop
 
 ---
 
 ## 3.7 Contraste e acessibilidade
 
-- [ ] Verificar contraste entre texto e fundo
-- [ ] Verificar contraste dos botões
-- [ ] Não utilizar apenas cor para comunicar estados
-- [ ] Manter textos legíveis em telas pequenas
-- [ ] Conferir tamanhos mínimos de fonte
+- [x] Verificar contraste entre texto e fundo
+- [x] Verificar contraste dos botões
+- [x] Não utilizar apenas cor para comunicar estados
+- [x] Manter textos legíveis em telas pequenas
+- [x] Conferir tamanhos mínimos de fonte
 
 ---
 
@@ -338,6 +340,8 @@ Modelo **SaaS**:
 
 ### ⚙️ Administrador
 
+Administrador planejado para evolução, fora do MVP desta entrega.
+
 - gerenciar usuários;
 - gerenciar produtos;
 - gerenciar serviços;
@@ -349,20 +353,20 @@ Modelo **SaaS**:
 
 | ID | Requisito | Prioridade | Status |
 |---|---|---|---|
-| RF01 | Cadastrar usuário | Deve | ⬜ |
-| RF02 | Realizar login | Deve | ⬜ |
-| RF03 | Cadastrar pet | Deve | ⬜ |
+| RF01 | Cadastrar usuário | Deve | ✅ |
+| RF02 | Realizar login | Deve | ✅ |
+| RF03 | Cadastrar pet | Deve | ✅ |
 | RF04 | Visualizar produtos | Deveria | ⬜ |
 | RF05 | Adicionar produto ao carrinho | Deveria | ⬜ |
 | RF06 | Finalizar compra | Deveria | ⬜ |
-| RF07 | Selecionar serviço | Deve | ⬜ |
-| RF08 | Selecionar o pet | Deve | ⬜ |
-| RF09 | Visualizar datas e horários disponíveis | Deve | ⬜ |
-| RF10 | Realizar agendamento | Deve | ⬜ |
-| RF11 | Consultar agendamentos | Deve | ⬜ |
-| RF12 | Visualizar serviços do dia | Deve | ⬜ |
-| RF13 | Finalizar atendimento | Deve | ⬜ |
-| RF14 | Avisar o cliente quando o pet estiver pronto | Deve | ⬜ |
+| RF07 | Selecionar serviço | Deve | ✅ |
+| RF08 | Selecionar o pet | Deve | ✅ |
+| RF09 | Visualizar datas e horários disponíveis | Deve | ✅ |
+| RF10 | Realizar agendamento | Deve | ✅ |
+| RF11 | Consultar agendamentos | Deve | ✅ |
+| RF12 | Visualizar serviços do dia | Deve | ✅ |
+| RF13 | Finalizar atendimento | Deve | ✅ |
+| RF14 | Avisar o cliente quando o pet estiver pronto | Deve | ✅ |
 | RF15 | Visualizar animais para adoção | Poderia | ⬜ |
 | RF16 | Solicitar adoção | Poderia | ⬜ |
 | RF17 | Enviar documentação | Poderia | ⬜ |
@@ -374,14 +378,14 @@ Modelo **SaaS**:
 
 | ID | Requisito | Status |
 |---|---|---|
-| RNF01 | A aplicação deverá ser responsiva | ⬜ |
-| RNF02 | O sistema deverá utilizar autenticação | ⬜ |
-| RNF03 | Os dados enviados deverão ser validados | ⬜ |
-| RNF04 | Cada perfil deverá visualizar apenas as funções permitidas | ⬜ |
-| RNF05 | A interface deverá possuir contraste adequado | ⬜ |
-| RNF06 | O sistema deverá possuir tratamento de erros | ⬜ |
-| RNF07 | Os dados pessoais deverão ser protegidos | ⬜ |
-| RNF08 | As principais telas deverão possuir boa usabilidade | ⬜ |
+| RNF01 | A aplicação deverá ser responsiva | ✅ |
+| RNF02 | O sistema deverá utilizar autenticação | ✅ |
+| RNF03 | Os dados enviados deverão ser validados | ✅ |
+| RNF04 | Cada perfil deverá visualizar apenas as funções permitidas | ✅ |
+| RNF05 | A interface deverá possuir contraste adequado | ✅ |
+| RNF06 | O sistema deverá possuir tratamento de erros | ✅ |
+| RNF07 | Os dados pessoais deverão ser protegidos | 🟨 |
+| RNF08 | As principais telas deverão possuir boa usabilidade | 🔎 |
 
 ---
 
@@ -461,14 +465,14 @@ Pronto para retirada
 
 | Nº | Tela | Conteúdo | Desktop | Mobile | Status |
 |---|---|---|---|---|---|
-| 01 | Login | E-mail, senha, cadastro | ⬜ | ⬜ | ⬜ |
-| 02 | Home | Serviços, produtos, adoção e atalhos | ⬜ | ⬜ | ⬜ |
-| 03 | Meus Pets | Pets cadastrados | ⬜ | ⬜ | ⬜ |
-| 04 | Serviços | Banho, tosa e consulta | ⬜ | ⬜ | ⬜ |
-| 05 | Agendamento | Calendário e horários | ⬜ | ⬜ | ⬜ |
-| 06 | Confirmação | Pet, serviço, data, horário e valor | ⬜ | ⬜ | ⬜ |
-| 07 | Meus Agendamentos | Próximos serviços e histórico | ⬜ | ⬜ | ⬜ |
-| 08 | Atendimento | Status do serviço | ⬜ | ⬜ | ⬜ |
+| 01 | Login | E-mail, senha, cadastro | ✅ | ✅ | ✅ |
+| 02 | Home | Serviços, produtos, adoção e atalhos | ✅ | ✅ | ✅ |
+| 03 | Meus Pets | Pets cadastrados | ✅ | ✅ | ✅ |
+| 04 | Serviços | Banho, tosa e consulta | ✅ | ✅ | ✅ |
+| 05 | Agendamento | Calendário e horários | ✅ | ✅ | ✅ |
+| 06 | Confirmação | Pet, serviço, data, horário e valor | ✅ | ✅ | ✅ |
+| 07 | Meus Agendamentos | Próximos serviços e histórico | ✅ | ✅ | ✅ |
+| 08 | Atendimento | Status do serviço | ✅ | ✅ | ✅ |
 | 09 | Produtos | Catálogo de produtos | ⬜ | ⬜ | ⬜ |
 | 10 | Adoção | Animais disponíveis | ⬜ | ⬜ | ⬜ |
 

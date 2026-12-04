@@ -2,7 +2,7 @@
 
 Entregar a primeira versão funcional do Cuidado Pet: o tutor cadastra seu pet, agenda um serviço e acompanha o atendimento; o funcionário consulta a agenda e informa quando o pet está pronto.
 
-Este planejamento organiza o trabalho a executar. A implementação ainda não foi iniciada. O repositório Git, a documentação do produto, a logo e o protótipo são o ponto de partida.
+Etapa implementada e verificada com testes de API, navegador e Docker. O fluxo está disponível na interface própria e na versão Next.js. Consulte [o estado da entrega](STATUS_ENTREGA.md) para evidências e pendências gerais.
 
 Para acompanhar as cinco atividades e suas dependências, consulte o [planejamento geral de desenvolvimento](PLANEJAMENTO_GERAL.md).
 
@@ -77,84 +77,84 @@ O build Docker deverá incluir a API e os arquivos de `apps/web`. O banco ficar�
 
 ### Bloco 1 Preparar a base
 
-- [ ] Confirmar as regras da agenda e os limites do MVP descritos acima.
-- [ ] Conferir Node, npm, Git e Docker disponíveis para desenvolvimento; registrar versões utilizadas.
-- [ ] Criar a estrutura de pastas, configuração do projeto e scripts de execução.
-- [ ] Configurar `.gitignore`, `.env.example` e instalação reproduzível pelo arquivo de dependências travadas.
-- [ ] Criar a base do README e iniciar commits pequenos, com mensagens que descrevam cada entrega.
-- [ ] Criar `GET /health` e servir uma página inicial pelo Express.
-- [ ] Criar Dockerfile, `.dockerignore` e `compose.yaml` básicos desde este bloco.
+- [x] Confirmar as regras da agenda e os limites do MVP descritos acima.
+- [x] Conferir Node, npm, Git e Docker disponíveis para desenvolvimento; registrar versões utilizadas.
+- [x] Criar a estrutura de pastas, configuração do projeto e scripts de execução.
+- [x] Configurar `.gitignore`, `.env.example` e instalação reproduzível pelo arquivo de dependências travadas.
+- [x] Criar a base do README e iniciar commits pequenos, com mensagens que descrevam cada entrega.
+- [x] Criar `GET /health` e servir uma página inicial pelo Express.
+- [x] Criar Dockerfile, `.dockerignore` e `compose.yaml` básicos desde este bloco.
 
 **Pronto quando:** a página abre e `/health` responde, tanto na execução local documentada quanto pelo Compose.
 
 ### Bloco 2 Preparar dados e contrato da API
 
-- [ ] Criar tabelas de usuários, sessões, pets, serviços e agendamentos.
-- [ ] Relacionar cada pet ao seu tutor e cada agendamento ao pet, serviço e horário.
-- [ ] Salvar no agendamento o valor aplicado na confirmação e seu status.
-- [ ] Criar inicialização do banco e comando idempotente para dados fictícios de demonstração.
-- [ ] Preparar a conta de funcionário sem gravar senha real no código ou no Git.
-- [ ] Definir os formatos JSON de requisições, respostas e erros em `docs/`.
-- [ ] Garantir reserva atômica do horário no banco, inclusive para duas solicitações simultâneas.
-- [ ] Configurar o volume persistente e explicar como criar, manter e reiniciar o ambiente de demonstração.
+- [x] Criar tabelas de usuários, sessões, pets, serviços e agendamentos.
+- [x] Relacionar cada pet ao seu tutor e cada agendamento ao pet, serviço e horário.
+- [x] Salvar no agendamento o valor aplicado na confirmação e seu status.
+- [x] Criar inicialização do banco e comando idempotente para dados fictícios de demonstração.
+- [x] Preparar a conta de funcionário sem gravar senha real no código ou no Git.
+- [x] Definir os formatos JSON de requisições, respostas e erros em `docs/`.
+- [x] Garantir reserva atômica do horário no banco, inclusive para duas solicitações simultâneas.
+- [x] Configurar o volume persistente e explicar como criar, manter e reiniciar o ambiente de demonstração.
 
 **Pronto quando:** os dados de demonstração são preparados por comando documentado e permanecem após reiniciar a aplicação.
 
 ### Bloco 3 Implementar acesso e pets
 
-- [ ] Implementar cadastro, login, consulta da sessão e logout.
-- [ ] Validar nome, e-mail, senha e duplicidade de e-mail no servidor.
-- [ ] Armazenar hash da senha e impedir que credenciais apareçam nas respostas e nos logs.
-- [ ] Aplicar proteção de sessão e de requisições que alteram dados conforme o mecanismo adotado.
-- [ ] Implementar cadastro e listagem de pets com nome, espécie, porte e tutor responsável.
-- [ ] Restringir cada tutor aos próprios dados e impedir que altere seu perfil para funcionário.
-- [ ] Construir telas de cadastro, login e Meus Pets, incluindo formulário para novo pet.
+- [x] Implementar cadastro, login, consulta da sessão e logout.
+- [x] Validar nome, e-mail, senha e duplicidade de e-mail no servidor.
+- [x] Armazenar hash da senha e impedir que credenciais apareçam nas respostas e nos logs.
+- [x] Aplicar proteção de sessão e de requisições que alteram dados conforme o mecanismo adotado.
+- [x] Implementar cadastro e listagem de pets com nome, espécie, porte e tutor responsável.
+- [x] Restringir cada tutor aos próprios dados e impedir que altere seu perfil para funcionário.
+- [x] Construir telas de cadastro, login e Meus Pets, incluindo formulário para novo pet.
 
 **Pronto quando:** o tutor entra, cadastra um pet, sai e volta a acessar seus dados; outro tutor não consegue consultá-los.
 
 ### Bloco 4 Implementar agendamento completo
 
-- [ ] Listar serviços com descrição, duração e preço.
-- [ ] Calcular horários disponíveis a partir das regras de expediente e das reservas existentes.
-- [ ] Validar pet pertencente ao tutor, serviço existente, data futura e horário permitido.
-- [ ] Revalidar a disponibilidade no momento da confirmação e bloquear reserva duplicada.
-- [ ] Construir Home, Serviços, escolha do pet, escolha de data/horário, revisão e confirmação.
-- [ ] Mostrar sucesso e listar os agendamentos do tutor com dados e status.
-- [ ] Desabilitar o envio durante a confirmação e tratar o caso de horário ocupado por outra pessoa.
+- [x] Listar serviços com descrição, duração e preço.
+- [x] Calcular horários disponíveis a partir das regras de expediente e das reservas existentes.
+- [x] Validar pet pertencente ao tutor, serviço existente, data futura e horário permitido.
+- [x] Revalidar a disponibilidade no momento da confirmação e bloquear reserva duplicada.
+- [x] Construir Home, Serviços, escolha do pet, escolha de data/horário, revisão e confirmação.
+- [x] Mostrar sucesso e listar os agendamentos do tutor com dados e status.
+- [x] Desabilitar o envio durante a confirmação e tratar o caso de horário ocupado por outra pessoa.
 
 **Pronto quando:** um agendamento criado pela interface aparece na API e na lista do tutor; o mesmo horário não pode ser reservado novamente.
 
 ### Bloco 5 Implementar atendimento e aviso
 
-- [ ] Criar a tela do funcionário com os serviços do dia e identificação do pet e tutor.
-- [ ] Permitir iniciar um atendimento e depois marcá-lo como pronto para retirada.
-- [ ] Validar as transições de status no servidor e impedir alterações por tutores.
-- [ ] Consultar atualizações na tela do tutor, sem exigir uma nova sessão de login.
-- [ ] Exibir aviso visível quando o pet estiver pronto, acompanhado de texto explicativo.
+- [x] Criar a tela do funcionário com os serviços do dia e identificação do pet e tutor.
+- [x] Permitir iniciar um atendimento e depois marcá-lo como pronto para retirada.
+- [x] Validar as transições de status no servidor e impedir alterações por tutores.
+- [x] Consultar atualizações na tela do tutor, sem exigir uma nova sessão de login.
+- [x] Exibir aviso visível quando o pet estiver pronto, acompanhado de texto explicativo.
 
 **Pronto quando:** a alteração feita pelo funcionário aparece para o tutor, e um tutor não consegue usar os endpoints do funcionário.
 
 ### Bloco 6 Concluir integração e experiência de uso
 
-- [ ] Centralizar chamadas com `fetch`, tratamento de respostas e erros de rede.
-- [ ] Implementar estados carregando, vazio, erro e sucesso nas consultas e formulários.
-- [ ] Tratar sessão expirada e oferecer mensagens compreensíveis, sem detalhes internos do servidor.
-- [ ] Aplicar logo, cores, tipografia e layout do protótipo em desktop e mobile.
-- [ ] Conferir rótulos de campos, foco visível, teclado, contraste e mensagens que não dependam apenas de cor.
-- [ ] Definir limites de entrada e respostas para dados inválidos, acesso negado e recursos inexistentes.
+- [x] Centralizar chamadas com `fetch`, tratamento de respostas e erros de rede.
+- [x] Implementar estados carregando, vazio, erro e sucesso nas consultas e formulários.
+- [x] Tratar sessão expirada e oferecer mensagens compreensíveis, sem detalhes internos do servidor.
+- [x] Aplicar logo, cores, tipografia e layout do protótipo em desktop e mobile.
+- [x] Conferir rótulos de campos, foco visível, teclado, contraste e mensagens que não dependam apenas de cor.
+- [x] Definir limites de entrada e respostas para dados inválidos, acesso negado e recursos inexistentes.
 
 **Pronto quando:** o fluxo pode ser usado em tela pequena e por teclado, e falhas da API geram orientação útil.
 
 ### Bloco 7 Validar e preparar a entrega
 
-- [ ] Executar os cenários de teste da seção 6 e registrar resultados.
-- [ ] Completar o README com pré-requisitos, variáveis, instalação, preparação dos dados, execução, testes e decisões.
-- [ ] Documentar `docker compose up --build` e qualquer preparação necessária em comandos copiáveis.
-- [ ] Conferir caminhos de build, portas, volume, configuração e health check no Docker.
-- [ ] Testar um checkout limpo seguindo somente o README, sem corrigir arquivos manualmente.
-- [ ] Atualizar a documentação do produto para distinguir o que foi implementado do que continua planejado.
-- [ ] Preparar capturas do fluxo, exemplo de chamada à API e uma identificação da versão de entrega.
-- [ ] Versionar e enviar as alterações ao GitHub, conferindo os arquivos publicados e a ausência de segredos.
+- [x] Executar os cenários de teste da seção 6 e registrar resultados.
+- [x] Completar o README com pré-requisitos, variáveis, instalação, preparação dos dados, execução, testes e decisões.
+- [x] Documentar `docker compose up --build` e qualquer preparação necessária em comandos copiáveis.
+- [x] Conferir caminhos de build, portas, volume, configuração e health check no Docker.
+- [x] Testar um checkout limpo seguindo somente o README, sem corrigir arquivos manualmente.
+- [x] Atualizar a documentação do produto para distinguir o que foi implementado do que continua planejado.
+- [x] Preparar capturas do fluxo, exemplo de chamada à API e uma identificação da versão de entrega.
+- [x] Versionar e enviar as alterações ao GitHub, conferindo os arquivos publicados e a ausência de segredos.
 
 **Pronto quando:** outra pessoa consegue clonar, iniciar e executar o fluxo completo usando apenas a documentação.
 
@@ -205,16 +205,16 @@ Registrar comandos executados e resultados, capturas das telas principais, respo
 
 ## 7 Checklist final da etapa 2
 
-- [ ] Histórico Git com commits compreensíveis e versão de entrega identificada.
-- [ ] README com instalação, execução completa e decisões.
-- [ ] API Express com `/health`, recursos do domínio e validação no servidor.
-- [ ] Interface própria em HTML, CSS e JavaScript consumindo a API com `fetch`.
-- [ ] Fluxo completo de agendamento, atendimento e aviso de pet pronto.
-- [ ] Status HTTP coerentes e estados de carregamento, sucesso, vazio e erro.
-- [ ] Dados persistidos e estratégia documentada.
-- [ ] Dockerfile, `.dockerignore`, `compose.yaml` e volume funcional.
-- [ ] `.env.example` com exemplos sem segredos reais; configuração local ignorada pelo Git.
-- [ ] Testes e evidências registrados; execução validada a partir de checkout limpo.
+- [x] Histórico Git com commits compreensíveis e versão de entrega identificada.
+- [x] README com instalação, execução completa e decisões.
+- [x] API Express com `/health`, recursos do domínio e validação no servidor.
+- [x] Interface própria em HTML, CSS e JavaScript consumindo a API com `fetch`.
+- [x] Fluxo completo de agendamento, atendimento e aviso de pet pronto.
+- [x] Status HTTP coerentes e estados de carregamento, sucesso, vazio e erro.
+- [x] Dados persistidos e estratégia documentada.
+- [x] Dockerfile, `.dockerignore`, `compose.yaml` e volume funcional.
+- [x] `.env.example` com exemplos sem segredos reais; configuração local ignorada pelo Git.
+- [x] Testes e evidências registrados; execução validada a partir de checkout limpo.
 
 ## 8 Como acompanhar o trabalho
 

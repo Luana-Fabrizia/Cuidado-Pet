@@ -8,13 +8,13 @@ Base: [enunciado das atividades](https://mateusvalente.github.io/programacao-par
 
 | Atividade | Resultado esperado | Situação de partida |
 |---|---|---|
-| 1 Descoberta e protótipo | Produto definido, pesquisa justificada e protótipo navegável | Documentação, logo e telas existentes; revisões e validações pendentes |
-| 2 Primeira versão funcional | Interface própria, API Express e execução com Docker | Git configurado e planejamento pronto; implementação pendente |
-| 3 Interface com framework | Mesmo fluxo em Next.js, mantendo a API Express | Next.js escolhido inicialmente no documento; implementação pendente |
-| 4 Segurança arquitetura e cloud | Casos de uso organizados, controles testados e aplicação publicada | Execução pendente |
-| 5 Apresentação final | Demonstração e evidências da evolução do produto | Preparação pendente |
+| 1 Descoberta e protótipo | Produto definido, pesquisa justificada e protótipo navegável | Revisão técnica e protótipo entregues; validações humanas e origem da logo pendentes |
+| 2 Primeira versão funcional | Interface própria, API Express e execução com Docker | Implementada e testada em navegador, API e Docker |
+| 3 Interface com framework | Mesmo fluxo em Next.js, mantendo a API Express | Implementada, comparada e testada |
+| 4 Segurança arquitetura e cloud | Casos de uso organizados, controles testados e aplicação publicada | Publicada no Railway; consulta RailQL indisponível na conta |
+| 5 Apresentação final | Demonstração e evidências da evolução do produto | Roteiro, vídeo e capturas prontos; ensaio e apresentação pela equipe pendentes |
 
-As caixas abaixo representam tarefas a concluir. A existência de um documento ou de uma tela deve ser aproveitada e revisada; não exige refazer o que já estiver adequado.
+As caixas marcadas representam entregas verificadas. As demais incluem validações humanas, confirmação da origem dos recursos e a consulta remota detalhada de logs/métricas. Consulte [o estado da entrega](STATUS_ENTREGA.md) para os limites de cada verificação.
 
 ## 2 Escopo comum às atividades
 
@@ -38,25 +38,25 @@ A redução do escopo deve aparecer na documentação e no protótipo. Loja e ad
 
 ### Tarefas de produto e pesquisa
 
-- [ ] Revisar nome, frase curta, problema, público, contexto, proposta de valor e diferencial já documentados.
+- [x] Revisar nome, frase curta, problema, público, contexto, proposta de valor e diferencial já documentados.
 - [ ] Validar as principais hipóteses com tutores e pessoas que trabalham no setor pet; registrar método, respostas, conclusões e mudanças no produto.
-- [ ] Revisar os perfis, a jornada principal, os requisitos funcionais e não funcionais e a prioridade deve/deveria/poderia.
-- [ ] Alinhar o MVP da documentação ao escopo deste planejamento.
-- [ ] Completar a comparação das 10 bibliotecas e dos 3 frameworks com finalidade, vantagens, limitações, licença, manutenção, documentação, comunidade e tamanho/impacto.
-- [ ] Corrigir links que apontam para `#`, registrar fontes oficiais e conferir as datas de consulta.
-- [ ] Justificar a escolha inicial das tecnologias e distinguir bibliotecas pesquisadas de dependências realmente necessárias.
-- [ ] Revisar segmentos de clientes, canais, relacionamento, receita ou sustentabilidade, custos, métricas de sucesso e riscos do plano de negócios.
+- [x] Revisar os perfis, a jornada principal, os requisitos funcionais e não funcionais e a prioridade deve/deveria/poderia.
+- [x] Alinhar o MVP da documentação ao escopo deste planejamento.
+- [x] Completar a comparação das 10 bibliotecas e dos 3 frameworks com finalidade, vantagens, limitações, licença, manutenção, documentação, comunidade e tamanho/impacto.
+- [x] Corrigir links que apontam para `#`, registrar fontes oficiais e conferir as datas de consulta.
+- [x] Justificar a escolha inicial das tecnologias e distinguir bibliotecas pesquisadas de dependências realmente necessárias.
+- [x] Revisar segmentos de clientes, canais, relacionamento, receita ou sustentabilidade, custos, métricas de sucesso e riscos do plano de negócios.
 
 ### Tarefas de identidade e protótipo
 
 - [ ] Preservar logo, prompt, versões e arquivos utilizados; registrar origem e licença dos recursos, incluindo fontes e ícones.
-- [ ] Conferir aplicação da paleta e tipografia, contraste e legibilidade em desktop e mobile.
-- [ ] Revisar as telas existentes do fluxo de agendamento e complementar cadastro de usuário, cadastro de pet e agenda do funcionário quando necessário.
-- [ ] Ligar botões e telas para permitir percorrer o fluxo feliz completo em desktop e mobile.
-- [ ] Demonstrar estados vazio, carregando, erro e sucesso e os caminhos de recuperação.
+- [x] Conferir aplicação da paleta e tipografia, contraste e legibilidade em desktop e mobile.
+- [x] Revisar as telas existentes do fluxo de agendamento e complementar cadastro de usuário, cadastro de pet e agenda do funcionário quando necessário.
+- [x] Ligar botões e telas para permitir percorrer o fluxo feliz completo em desktop e mobile.
+- [x] Demonstrar estados vazio, carregando, erro e sucesso e os caminhos de recuperação.
 - [ ] Conferir a permissão de visualização do link do Figma com alguém que não seja editor do arquivo.
 - [ ] Realizar uma revisão de uso com outra pessoa e registrar os problemas encontrados e as correções.
-- [ ] Atualizar os status da documentação conforme as evidências, sem marcar como implementado o que existe apenas no protótipo.
+- [x] Atualizar os status da documentação conforme as evidências, sem marcar como implementado o que existe apenas no protótipo.
 
 **Entregáveis:** documentação revisada, pesquisa tecnológica, identidade visual com origem dos recursos, plano de negócios, requisitos priorizados, evidências de validação e link do protótipo navegável.
 
@@ -70,20 +70,20 @@ A redução do escopo deve aparecer na documentação e no protótipo. Loja e ad
 
 ### Ordem de desenvolvimento
 
-- [ ] Preparar pastas, scripts, dependências travadas, `.gitignore`, `.env.example` e README inicial.
-- [ ] Implementar `GET /health`, servidor Express e entrega dos arquivos estáticos da interface.
-- [ ] Criar Dockerfile, `.dockerignore` e `compose.yaml` e validar a execução inicial.
-- [ ] Criar banco, relacionamentos, sessões, preparação de dados fictícios e volume persistente.
-- [ ] Definir e documentar o contrato HTTP/JSON para acesso, pets, serviços, disponibilidade, agendamentos e atendimento.
-- [ ] Implementar cadastro, login, logout, perfis e restrição dos dados ao respectivo tutor.
-- [ ] Implementar cadastro/listagem de pets e listagem dos serviços.
-- [ ] Implementar disponibilidade e confirmação, impedindo datas inválidas e conflitos, inclusive em requisições simultâneas.
-- [ ] Implementar agenda do funcionário, transições de status e aviso de pet pronto ao tutor.
-- [ ] Construir as telas com HTML semântico, CSS e JavaScript, consumindo a API por `fetch`.
-- [ ] Tratar validações no servidor, status HTTP, sessão expirada e estados carregando, vazio, sucesso e erro na interface.
-- [ ] Verificar responsividade, navegação por teclado, rótulos de campos e contraste.
-- [ ] Testar autenticação, permissões, agendamento, conflitos e persistência; registrar resultados.
-- [ ] Validar os comandos do README em checkout limpo, preparar evidências e identificar a versão da entrega no Git.
+- [x] Preparar pastas, scripts, dependências travadas, `.gitignore`, `.env.example` e README inicial.
+- [x] Implementar `GET /health`, servidor Express e entrega dos arquivos estáticos da interface.
+- [x] Criar Dockerfile, `.dockerignore` e `compose.yaml` e validar a execução inicial.
+- [x] Criar banco, relacionamentos, sessões, preparação de dados fictícios e volume persistente.
+- [x] Definir e documentar o contrato HTTP/JSON para acesso, pets, serviços, disponibilidade, agendamentos e atendimento.
+- [x] Implementar cadastro, login, logout, perfis e restrição dos dados ao respectivo tutor.
+- [x] Implementar cadastro/listagem de pets e listagem dos serviços.
+- [x] Implementar disponibilidade e confirmação, impedindo datas inválidas e conflitos, inclusive em requisições simultâneas.
+- [x] Implementar agenda do funcionário, transições de status e aviso de pet pronto ao tutor.
+- [x] Construir as telas com HTML semântico, CSS e JavaScript, consumindo a API por `fetch`.
+- [x] Tratar validações no servidor, status HTTP, sessão expirada e estados carregando, vazio, sucesso e erro na interface.
+- [x] Verificar responsividade, navegação por teclado, rótulos de campos e contraste.
+- [x] Testar autenticação, permissões, agendamento, conflitos e persistência; registrar resultados.
+- [x] Validar os comandos do README em checkout limpo, preparar evidências e identificar a versão da entrega no Git.
 
 **Entregáveis:** código funcional, histórico Git compreensível, README, API, interface própria, configuração Docker, `.env.example`, estratégia de dados e evidências de execução.
 
@@ -97,26 +97,26 @@ A redução do escopo deve aparecer na documentação e no protótipo. Loja e ad
 
 ### Preparação e implementação
 
-- [ ] Confirmar a escolha do Next.js com base na pesquisa e registrar o motivo aplicado ao Cuidado Pet.
-- [ ] Identificar a versão final da atividade 2 com tag e manter seu código acessível para comparação.
-- [ ] Manter `apps/web` como interface própria e criar `apps/web-next` para a nova interface; documentar como executar cada uma.
-- [ ] Configurar o projeto, versões, comandos de desenvolvimento/build, variáveis por ambiente e integração com Docker.
-- [ ] Planejar rotas navegáveis para login, cadastro, pets, serviços, agendamento, confirmação, meus agendamentos e agenda do funcionário.
-- [ ] Criar componentes reutilizáveis para estrutura de página, navegação, campos, botões, cards, avisos e indicadores de carregamento.
-- [ ] Implementar os formulários e a validação na interface, mantendo a validação da API como regra definitiva.
-- [ ] Centralizar o consumo da API Express e preservar endpoints, payloads, status HTTP e regras de negócio.
-- [ ] Integrar sessão, logout e acesso por perfil; manter a autorização efetiva no servidor.
-- [ ] Organizar o estado de usuário, pets, filtros e agendamento; adicionar dependências somente quando houver necessidade documentada.
-- [ ] Preservar todos os estados da interface e mensagens úteis diante de falha da API ou sessão expirada.
-- [ ] Reproduzir a identidade visual e verificar uso por teclado e em telas pequenas.
+- [x] Confirmar a escolha do Next.js com base na pesquisa e registrar o motivo aplicado ao Cuidado Pet.
+- [x] Identificar a versão final da atividade 2 com tag e manter seu código acessível para comparação.
+- [x] Manter `apps/web` como interface própria e criar `apps/web-next` para a nova interface; documentar como executar cada uma.
+- [x] Configurar o projeto, versões, comandos de desenvolvimento/build, variáveis por ambiente e integração com Docker.
+- [x] Planejar rotas navegáveis para login, cadastro, pets, serviços, agendamento, confirmação, meus agendamentos e agenda do funcionário.
+- [x] Criar componentes reutilizáveis para estrutura de página, navegação, campos, botões, cards, avisos e indicadores de carregamento.
+- [x] Implementar os formulários e a validação na interface, mantendo a validação da API como regra definitiva.
+- [x] Centralizar o consumo da API Express e preservar endpoints, payloads, status HTTP e regras de negócio.
+- [x] Integrar sessão, logout e acesso por perfil; manter a autorização efetiva no servidor.
+- [x] Organizar o estado de usuário, pets, filtros e agendamento; adicionar dependências somente quando houver necessidade documentada.
+- [x] Preservar todos os estados da interface e mensagens úteis diante de falha da API ou sessão expirada.
+- [x] Reproduzir a identidade visual e verificar uso por teclado e em telas pequenas.
 
 ### Comparação e validação
 
-- [ ] Executar os mesmos cenários do fluxo principal nas interfaces própria e Next.js.
-- [ ] Testar abrir uma URL diretamente, recarregar rotas válidas e tratar página inexistente.
-- [ ] Comparar quantidade e organização do código, experiência de desenvolvimento, tamanho e processo de build, gerenciamento de estado, testabilidade e acessibilidade.
-- [ ] Registrar medições com os mesmos critérios e ambiente, junto com custos e benefícios observados no projeto.
-- [ ] Atualizar README, instruções Docker, capturas e identificação da versão de entrega.
+- [x] Executar os mesmos cenários do fluxo principal nas interfaces própria e Next.js.
+- [x] Testar abrir uma URL diretamente, recarregar rotas válidas e tratar página inexistente.
+- [x] Comparar quantidade e organização do código, experiência de desenvolvimento, tamanho e processo de build, gerenciamento de estado, testabilidade e acessibilidade.
+- [x] Registrar medições com os mesmos critérios e ambiente, junto com custos e benefícios observados no projeto.
+- [x] Atualizar README, instruções Docker, capturas e identificação da versão de entrega.
 
 **Entregáveis:** interface Next.js integrada à API Express, componentes e rotas, configuração por ambiente, testes e relatório comparativo com evidências.
 
@@ -132,39 +132,39 @@ A redução do escopo deve aparecer na documentação e no protótipo. Loja e ad
 
 Vertical Slice reúne em uma pasta o código necessário para atender um caso de uso. Autenticação compartilhada, conexão com banco, tratamento de erros e logs podem permanecer em módulos comuns.
 
-- [ ] Mapear os casos de uso e desenhar o caminho interface → API → validação → regra → banco → resposta.
-- [ ] Reorganizar funcionalidades como cadastrar pet, listar pets, consultar disponibilidade, criar agendamento, listar agenda e atualizar atendimento em pastas próprias.
-- [ ] Reunir em cada caso de uso rota, validação, handler e acesso aos dados necessários, com testes adequados.
-- [ ] Separar apenas os recursos transversais em módulos compartilhados e evitar dependências circulares entre funcionalidades.
-- [ ] Manter o contrato HTTP e executar testes de regressão após cada migração.
-- [ ] Atualizar o diagrama arquitetural e registrar decisões e limitações.
+- [x] Mapear os casos de uso e desenhar o caminho interface → API → validação → regra → banco → resposta.
+- [x] Reorganizar funcionalidades como cadastrar pet, listar pets, consultar disponibilidade, criar agendamento, listar agenda e atualizar atendimento em pastas próprias.
+- [x] Reunir em cada caso de uso rota, validação, handler e acesso aos dados necessários, com testes adequados.
+- [x] Separar apenas os recursos transversais em módulos compartilhados e evitar dependências circulares entre funcionalidades.
+- [x] Manter o contrato HTTP e executar testes de regressão após cada migração.
+- [x] Atualizar o diagrama arquitetural e registrar decisões e limitações.
 
 ### Segurança e evidências
 
-- [ ] Registrar ameaças concretas: acesso a pets de outro tutor, alteração indevida de perfil/status, abuso de login e agendamento e exposição de informações.
-- [ ] Validar entradas por schema, limitar payloads e controlar campos aceitos nas alterações.
-- [ ] Conferir consultas ao banco, serialização das respostas, renderização de conteúdo recebido e mensagens sem detalhes internos.
-- [ ] Revisar autenticação, sessões, proteção das requisições de alteração e autorização por perfil e recurso.
-- [ ] Configurar HTTPS no ambiente publicado, headers, cookies e política de origem; restringir CORS às origens necessárias quando houver acesso entre origens.
-- [ ] Aplicar rate limiting nas rotas sensíveis, timeouts e limites/paginação nas consultas que possam crescer.
-- [ ] Manter credenciais fora do Git e das imagens; usar variáveis e gerenciamento de segredos da plataforma.
-- [ ] Revisar dependências, imagens e configurações usadas, corrigindo problemas aplicáveis ao projeto.
-- [ ] Criar logs estruturados com identificação de requisição, sem senhas, tokens ou dados pessoais desnecessários.
-- [ ] Testar acesso indevido, entrada inválida, transições proibidas, limites de requisições e proteção de dados; associar cada controle a teste ou demonstração reproduzível.
+- [x] Registrar ameaças concretas: acesso a pets de outro tutor, alteração indevida de perfil/status, abuso de login e agendamento e exposição de informações.
+- [x] Validar entradas por schema, limitar payloads e controlar campos aceitos nas alterações.
+- [x] Conferir consultas ao banco, serialização das respostas, renderização de conteúdo recebido e mensagens sem detalhes internos.
+- [x] Revisar autenticação, sessões, proteção das requisições de alteração e autorização por perfil e recurso.
+- [x] Configurar HTTPS no ambiente publicado, headers, cookies e política de origem; restringir CORS às origens necessárias quando houver acesso entre origens.
+- [x] Aplicar rate limiting nas rotas sensíveis, timeouts e limites/paginação nas consultas que possam crescer.
+- [x] Manter credenciais fora do Git e das imagens; usar variáveis e gerenciamento de segredos da plataforma.
+- [x] Revisar dependências, imagens e configurações usadas, corrigindo problemas aplicáveis ao projeto.
+- [x] Criar logs estruturados com identificação de requisição, sem senhas, tokens ou dados pessoais desnecessários.
+- [x] Testar acesso indevido, entrada inválida, transições proibidas, limites de requisições e proteção de dados; associar cada controle a teste ou demonstração reproduzível.
 
 ### Publicação e operação
 
-- [ ] Escolher uma plataforma compatível com contêineres, HTTPS e persistência; registrar custos vigentes, limites, armazenamento e condições de operação antes de contratar.
-- [ ] Definir a topologia da interface Next.js e da API Express, com rotas públicas, rede, portas e variáveis.
-- [ ] Confirmar se SQLite com volume atende à plataforma e à quantidade de instâncias; manter uma instância de escrita ou planejar migração de banco com testes antes de escalar.
-- [ ] Definir armazenamento de sessões compatível com reinícios e com a topologia escolhida.
-- [ ] Testar a estratégia de persistência, criar backup e demonstrar restauração dos dados.
-- [ ] Executar testes e builds; construir imagens versionadas e publicá-las em registry.
-- [ ] Configurar os serviços cloud, segredos, volumes, preparação do banco e health checks sem alterar a imagem manualmente.
-- [ ] Publicar e validar URL HTTPS, login, agendamento e atendimento no ambiente remoto.
+- [x] Escolher uma plataforma compatível com contêineres, HTTPS e persistência; registrar custos vigentes, limites, armazenamento e condições de operação antes de contratar.
+- [x] Definir a topologia da interface Next.js e da API Express, com rotas públicas, rede, portas e variáveis.
+- [x] Confirmar se SQLite com volume atende à plataforma e à quantidade de instâncias; manter uma instância de escrita ou planejar migração de banco com testes antes de escalar.
+- [x] Definir armazenamento de sessões compatível com reinícios e com a topologia escolhida.
+- [x] Testar a estratégia de persistência, criar backup e demonstrar restauração dos dados.
+- [x] Executar testes e builds; construir imagens versionadas e publicá-las em registry.
+- [x] Configurar os serviços cloud, segredos, volumes, preparação do banco e health checks sem alterar a imagem manualmente.
+- [x] Publicar e validar URL HTTPS, login, agendamento e atendimento no ambiente remoto.
 - [ ] Verificar persistência após reinício/republicação e acesso a logs e métricas de saúde e erros.
-- [ ] Documentar nova publicação e rollback, incluindo compatibilidade com mudanças no banco; testar o procedimento de recuperação.
-- [ ] Consolidar evidências, configuração sem segredos e identificação da versão publicada.
+- [x] Documentar nova publicação e rollback, incluindo compatibilidade com mudanças no banco; testar o procedimento de recuperação.
+- [x] Consolidar evidências, configuração sem segredos e identificação da versão publicada.
 
 **Entregáveis:** back-end organizado por casos de uso, diagrama, registro de ameaças e controles, resultados dos testes, imagens versionadas, URL HTTPS, instruções de deploy e recuperação, health check, logs e estratégia de persistência.
 
@@ -178,21 +178,21 @@ Vertical Slice reúne em uma pasta o código necessário para atender um caso de
 
 ### Preparação da narrativa e dos materiais
 
-- [ ] Montar roteiro ou slides na sequência: problema e público; pesquisa e protótipo; demonstração; arquitetura; qualidade e segurança; aprendizados.
-- [ ] Mostrar decisões e mudanças entre as atividades, incluindo comparação entre interface própria e Next.js.
-- [ ] Preparar uma demonstração completa de cadastro/login, pet, agendamento, atendimento e aviso de pronto.
-- [ ] Incluir ao menos um erro ou recuperação durante a demonstração, como tentativa de reservar horário ocupado.
-- [ ] Relacionar um requisito a uma tela, endpoint, caso de uso, banco, contêiner, controle de segurança e evidência.
-- [ ] Explicar resultados dos testes, acessibilidade, limitações e próximas evoluções, distinguindo o implementado do planejado.
+- [x] Montar roteiro ou slides na sequência: problema e público; pesquisa e protótipo; demonstração; arquitetura; qualidade e segurança; aprendizados.
+- [x] Mostrar decisões e mudanças entre as atividades, incluindo comparação entre interface própria e Next.js.
+- [x] Preparar uma demonstração completa de cadastro/login, pet, agendamento, atendimento e aviso de pronto.
+- [x] Incluir ao menos um erro ou recuperação durante a demonstração, como tentativa de reservar horário ocupado.
+- [x] Relacionar um requisito a uma tela, endpoint, caso de uso, banco, contêiner, controle de segurança e evidência.
+- [x] Explicar resultados dos testes, acessibilidade, limitações e próximas evoluções, distinguindo o implementado do planejado.
 - [ ] Dividir a participação entre integrantes e ensaiar conforme o tempo disponível, incluindo perguntas sobre decisões do projeto.
 
 ### Entrega e contingência
 
-- [ ] Reunir links do repositório, release/tag apresentada, Figma, aplicação publicada e documentação das atividades.
-- [ ] Anexar diagrama arquitetural, resultados dos testes e slides ou roteiro final.
-- [ ] Preparar usuários e dados fictícios exclusivos da demonstração; verificar login e disponibilidade dos horários antes de apresentar.
-- [ ] Gravar vídeo curto do fluxo e salvar capturas da aplicação publicada.
-- [ ] Manter uma versão estável e instruções de execução local como alternativa à demonstração online.
+- [x] Reunir links do repositório, release/tag apresentada, Figma, aplicação publicada e documentação das atividades.
+- [x] Anexar diagrama arquitetural, resultados dos testes e slides ou roteiro final.
+- [x] Preparar usuários e dados fictícios exclusivos da demonstração; verificar login e disponibilidade dos horários antes de apresentar.
+- [x] Gravar vídeo curto do fluxo e salvar capturas da aplicação publicada.
+- [x] Manter uma versão estável e instruções de execução local como alternativa à demonstração online.
 - [ ] Conferir permissões dos links, ausência de segredos nos materiais e correspondência entre a versão demonstrada e a tag entregue.
 
 **Entregáveis:** slides ou roteiro, demonstração, links organizados, versão identificada, resultados dos testes e materiais de contingência.
@@ -228,4 +228,4 @@ Criar `docs/atividade-1/` até `docs/atividade-5/` conforme as entregas forem pr
 | Falta de tempo no fim | Fechar cada marco com evidências e preparar apresentação ao longo do projeto |
 | Falha na apresentação online | Preparar vídeo, capturas, dados fictícios e execução local |
 
-**Próxima ação:** concluir as revisões da atividade 1 e iniciar o bloco 1 do plano detalhado da atividade 2 assim que escopo e regras da agenda estiverem definidos.
+**Próxima ação:** aplicar entrevistas e revisão com usuários reais, confirmar origem/licença da logo e acesso ao Figma, dividir a apresentação entre integrantes e ensaiar o roteiro. A consulta RailQL remota depende da habilitação desse recurso na conta.

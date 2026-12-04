@@ -123,7 +123,7 @@ Consulta registrada em 03/12/2026 (America/Sao_Paulo). Metadados reproduzíveis 
 - Manutenção observável: publicação da versão consultada em 2026-12-02T16:09:24.187Z; conferir changelog e compatibilidade antes de atualizar.
 - Documentação e comunidade: Documentação, releases e repositório Vercel. A existência de canais não comprova tempo de resposta nem participação quantitativa.
 - Tamanho publicado: 198.499.622 bytes. Impacto: Framework e ferramentas; medir saída cliente e servidor separadamente.
-- Fontes: [documentação oficial](https://nextjs.org/docs), [metadados npm](https://registry.npmjs.org/next), [repositório](vercel/next.js).
+- Fontes: [documentação oficial](https://nextjs.org/docs), [metadados npm](https://registry.npmjs.org/next), [repositório](https://github.com/vercel/next.js).
 
 ### @angular/core
 

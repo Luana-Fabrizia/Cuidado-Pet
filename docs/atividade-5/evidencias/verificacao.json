@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "implementation": "next",
+  "checks": [
+    "cadastro e login reais",
+    "pet persistido",
+    "agendamento pela API",
+    "funcionário inicia e finaliza",
+    "tutor visualiza pronto",
+    "falha da API e recuperação",
+    "mobile sem overflow",
+    "sessão após recarregar",
+    "navegação por teclado entre campos",
+    "sem erros JavaScript"
+  ]
+}

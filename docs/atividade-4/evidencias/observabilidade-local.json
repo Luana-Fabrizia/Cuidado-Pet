@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "scope": "Contêiner local com NODE_ENV=production; não é consulta aos logs remotos Railway.",
+  "logs": [
+    {
+      "event": "http_request",
+      "requestId": "784eaba6-ebda-4d1f-9640-55716476a347",
+      "method": "GET",
+      "route": "/health",
+      "status": 200,
+      "durationMs": 8
+    },
+    {
+      "event": "http_request",
+      "requestId": "560a87ef-4395-4a2d-ae08-f456ce1e6c36",
+      "method": "GET",
+      "route": "/api/pets",
+      "status": 401,
+      "durationMs": 3
+    }
+  ],
+  "metrics": {
+    "cpu": "0.03%",
+    "memory": "34.14MiB / 7.602GiB",
+    "pids": "7"
+  }
+}

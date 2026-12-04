@@ -2,6 +2,8 @@
 
 Agendamento de banho, tosa e consulta com cadastro de pets, área do funcionário e acompanhamento até o aviso de pronto para retirada. Dados e preços de demonstração são fictícios.
 
+**Aplicação publicada:** [abrir Cuidado Pet](https://web-production-49392ed8.up.railway.app). Consulte o [estado da entrega](STATUS_ENTREGA.md) para evidências e pendências de cada atividade.
+
 ## Interface Next.js da atividade 3
 
 A interface própria permanece em `apps/web`; a interface com componentes e URLs navegáveis fica em `apps/web-next`. Ambas consomem a mesma API Express. Em um terminal execute `pnpm start` (API e interface própria em 3001); em outro:
@@ -78,6 +80,9 @@ Os testes de API criam bancos isolados em `artifacts/local/`. Testes de navegado
 - [Contrato da API](docs/atividade-2/API.md).
 - [Comparação das interfaces](docs/atividade-3/COMPARACAO.md).
 - [Arquitetura](docs/atividade-4/ARQUITETURA.md), [segurança](docs/atividade-4/SEGURANCA.md) e [publicação/recuperação](docs/atividade-4/DEPLOY.md).
+- [Roteiro final](docs/atividade-5/ROTEIRO_APRESENTACAO.md), [vídeo](docs/atividade-5/evidencias/demonstracao.webm) e [captura do fluxo publicado](docs/atividade-5/evidencias/cloud-pet-pronto.png).
+
+Para reproduzir o vídeo local: liberar portas 3000/3001, executar `pnpm exec playwright install ffmpeg`, compilar com `pnpm build:web` e rodar `pnpm test:next` com `RECORD_VIDEO=1` e `UI_EVIDENCE_DIR=docs/atividade-5/evidencias`. Em PowerShell, definir essas variáveis com `$env:NOME='valor'`. O vídeo usa dados isolados de teste e não grava a área de trabalho do usuário. Para verificar o ambiente remoto: `node scripts/check-remote.mjs`, com as credenciais fictícias locais configuradas. Esse comando cria dados de demonstração na aplicação publicada.
 
 Para gerar credenciais fictícias próprias sem sobrescrever um `.env` existente: `node scripts/create-demo-env.mjs`. Consulte o arquivo local para entrar como funcionário ou tutor de demonstração. Os valores não são incluídos no Git. Backup: `pnpm backup`; teste de restauração isolada: `pnpm test:backup`.
 

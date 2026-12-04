@@ -1,0 +1,91 @@
+{
+  "url": "https://web-production-49392ed8.up.railway.app",
+  "projectId": "8698c70c-bf71-4cee-90f0-488a94eefe4c",
+  "environmentId": "16662a93-f298-4a6c-827f-a8896554af69",
+  "codeCommit": "976838081bdd2260e99dc90c7eace0435d893976",
+  "images": [
+    {
+      "image": "ghcr.io/luana-fabrizia/cuidado-pet-api",
+      "tag": "976838081bdd2260e99dc90c7eace0435d893976",
+      "digest": "sha256:776a0370b4a9ca22183194e89554232c78cc3902b09c67b32920cd89c003bdf4"
+    },
+    {
+      "image": "ghcr.io/luana-fabrizia/cuidado-pet-web-next",
+      "tag": "976838081bdd2260e99dc90c7eace0435d893976",
+      "digest": "sha256:ed0fbeebde30c27f2a2f19e5d81b7b7b053fca4ece065d84792ea18fbb5d1d64"
+    }
+  ],
+  "health": {
+    "environment": {
+      "id": "16662a93-f298-4a6c-827f-a8896554af69",
+      "name": "production"
+    },
+    "services": [
+      {
+        "serviceId": "a01b66f3-1ec7-40c0-b6d5-1aef243099e8",
+        "serviceName": "api",
+        "state": "online",
+        "statusText": "Online",
+        "activeDeployments": [
+          {
+            "id": "c5ca48d9-8d37-4277-9a41-24247d0c9641",
+            "status": "SUCCESS",
+            "createdAt": "2026-12-04T11:40:10.766Z",
+            "statusUpdatedAt": "2026-12-04T11:40:18.237Z"
+          }
+        ],
+        "replicaStatus": {
+          "running": 1,
+          "crashed": 0,
+          "total": 1
+        },
+        "cronJob": null,
+        "issues": {
+          "warningCount": 0,
+          "criticalCount": 0
+        },
+        "recentFailures": 0,
+        "recentFailedDeployments": [],
+        "hasIssues": false,
+        "isCronJob": false,
+        "hasVolume": true
+      },
+      {
+        "serviceId": "2c53f865-3439-4281-bc5b-29e268ee6855",
+        "serviceName": "web",
+        "state": "online",
+        "statusText": "Online",
+        "activeDeployments": [
+          {
+            "id": "db7a585e-7b8d-40b6-86de-9306f98f618b",
+            "status": "SUCCESS",
+            "createdAt": "2026-12-04T11:36:58.502Z",
+            "statusUpdatedAt": "2026-12-04T11:37:15.626Z"
+          }
+        ],
+        "replicaStatus": {
+          "running": 1,
+          "crashed": 0,
+          "total": 1
+        },
+        "cronJob": null,
+        "issues": {
+          "warningCount": 0,
+          "criticalCount": 0
+        },
+        "recentFailures": 0,
+        "recentFailedDeployments": [],
+        "hasIssues": false,
+        "isCronJob": false,
+        "hasVolume": false
+      }
+    ],
+    "pendingWork": [],
+    "summary": {
+      "totalServices": 2,
+      "servicesWithIssues": 0,
+      "totalFailures": 0
+    }
+  },
+  "remoteLogs": "RailQL não habilitado para esta conta; painel requer sessão própria. Logs de produção e métricas verificados em contêiner local, com limitação remota explicitada."
+}

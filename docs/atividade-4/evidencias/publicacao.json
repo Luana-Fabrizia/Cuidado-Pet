@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "url": "https://web-production-49392ed8.up.railway.app",
+  "checkedAt": "2026-12-04T11:38:46.652Z",
+  "checks": [
+    "HTTPS e health 200",
+    "CSP por nonce",
+    "cadastro e login reais no ambiente remoto",
+    "cookie Secure e HttpOnly",
+    "pet e agendamento no volume remoto",
+    "funcionário altera atendimento",
+    "tutor recebe aviso de pronto",
+    "sem erros JavaScript"
+  ]
+}
