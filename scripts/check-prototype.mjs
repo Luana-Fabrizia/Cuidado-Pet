@@ -1,0 +1,37 @@
+import assert from 'node:assert/strict';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
+import { resolve } from 'node:path';
+import { browserRuntime } from './browser-runtime.mjs';
+const browser=await browserRuntime();
+try {
+  const page=await browser.newPage({viewport:{width:1440,height:1000}}), errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(pathToFileURL(resolve('design/prototipo.html')).href);
+  await page.getByRole('button',{name:'Entrar no protótipo'}).click();
+  await mkdir('docs/atividade-1/evidencias',{recursive:true});
+  await page.screenshot({path:'docs/atividade-1/evidencias/prototipo-desktop.png',fullPage:true});
+  await page.getByRole('button',{name:'Meus pets',exact:true}).click();
+  await page.getByLabel('Nome do pet').fill('Milo');
+  await page.getByRole('button',{name:'Cadastrar pet',exact:true}).click();
+  assert.equal(await page.getByRole('heading',{name:'Milo',exact:true}).count(),1);
+  await page.getByRole('button',{name:'Agendar serviço',exact:true}).click();
+  await page.locator('select[name="pet"]').selectOption('Milo');
+  await page.getByRole('button',{name:'Revisar agendamento'}).click();
+  await page.getByRole('button',{name:'Confirmar agendamento'}).click();
+  await page.getByRole('button',{name:'Área do funcionário'}).click();
+  await page.getByRole('button',{name:'Iniciar atendimento'}).click();
+  await page.getByRole('button',{name:'Marcar como pronto'}).click();
+  await page.getByRole('button',{name:'Meus agendamentos',exact:true}).click();
+  assert.equal(await page.getByText('Seu pet está pronto!',{exact:false}).count(),1);
+  for(const state of ['Vazio','Carregando','Erro']) await page.getByRole('button',{name:state,exact:true}).click();
+  await page.getByRole('button',{name:'Tentar novamente'}).click();
+  await page.setViewportSize({width:390,height:844});
+  await page.getByRole('button',{name:'Visão geral'}).click();
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  await page.screenshot({path:'docs/atividade-1/evidencias/prototipo-mobile.png',fullPage:true});
+  assert.deepEqual(errors,[]);
+  const result={passed:true,checks:['login','cadastro de pet','agendamento','atendimento e aviso','estados e recuperação','desktop e mobile sem overflow','sem erros JavaScript'],humanValidation:'pendente'};
+  await writeFile('docs/atividade-1/evidencias/verificacao.json',JSON.stringify(result,null,2)+'\n');
+  console.log(JSON.stringify(result));
+} finally { await browser.close(); }

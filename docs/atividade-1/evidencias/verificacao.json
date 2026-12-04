@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "checks": [
+    "login",
+    "cadastro de pet",
+    "agendamento",
+    "atendimento e aviso",
+    "estados e recuperação",
+    "desktop e mobile sem overflow",
+    "sem erros JavaScript"
+  ],
+  "humanValidation": "pendente"
+}

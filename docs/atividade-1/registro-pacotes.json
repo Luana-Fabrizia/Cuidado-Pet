@@ -1,0 +1,185 @@
+[
+  {
+    "name": "react",
+    "version": "19.3.1",
+    "license": "MIT",
+    "released": "2026-10-14T16:47:15.290Z",
+    "unpackedBytes": 178663,
+    "repository": {
+      "url": "git+https://github.com/react/react.git",
+      "type": "git",
+      "directory": "packages/react"
+    },
+    "homepage": "https://react.dev/",
+    "source": "https://registry.npmjs.org/react",
+    "consultedAt": "2026-12-04T02:04:50.257Z"
+  },
+  {
+    "name": "react-hook-form",
+    "version": "7.92.0",
+    "license": "MIT",
+    "released": "2026-11-11T10:45:48.202Z",
+    "unpackedBytes": 1676510,
+    "repository": {
+      "url": "git+https://github.com/react-hook-form/react-hook-form.git",
+      "type": "git"
+    },
+    "homepage": "https://react-hook-form.com",
+    "source": "https://registry.npmjs.org/react-hook-form",
+    "consultedAt": "2026-12-04T02:04:50.186Z"
+  },
+  {
+    "name": "zod",
+    "version": "4.6.7",
+    "license": "MIT",
+    "released": "2026-10-12T16:29:37.778Z",
+    "unpackedBytes": 6148944,
+    "repository": {
+      "url": "git+https://github.com/colinhacks/zod.git",
+      "type": "git"
+    },
+    "homepage": "https://zod.dev",
+    "source": "https://registry.npmjs.org/zod",
+    "consultedAt": "2026-12-04T02:04:50.206Z"
+  },
+  {
+    "name": "@tanstack/react-query",
+    "version": "5.108.4",
+    "license": "MIT",
+    "released": "2026-11-23T13:20:10.775Z",
+    "unpackedBytes": 1804006,
+    "repository": {
+      "url": "git+https://github.com/TanStack/query.git",
+      "type": "git",
+      "directory": "packages/react-query"
+    },
+    "homepage": "https://tanstack.com/query",
+    "source": "https://registry.npmjs.org/%40tanstack%2Freact-query",
+    "consultedAt": "2026-12-04T02:04:50.146Z"
+  },
+  {
+    "name": "axios",
+    "version": "1.22.0",
+    "license": "MIT",
+    "released": "2026-12-02T19:09:08.591Z",
+    "unpackedBytes": 2301821,
+    "repository": {
+      "url": "git+https://github.com/axios/axios.git",
+      "type": "git"
+    },
+    "homepage": "https://axios-http.com",
+    "source": "https://registry.npmjs.org/axios",
+    "consultedAt": "2026-12-04T02:04:50.014Z"
+  },
+  {
+    "name": "@fullcalendar/core",
+    "version": "7.1.5",
+    "license": "MIT",
+    "released": "2026-11-12T18:26:49.634Z",
+    "unpackedBytes": 6546,
+    "repository": {
+      "url": "git+https://github.com/fullcalendar/fullcalendar.git",
+      "type": "git",
+      "directory": "packages/core-types"
+    },
+    "homepage": "https://fullcalendar.io",
+    "source": "https://registry.npmjs.org/%40fullcalendar%2Fcore",
+    "consultedAt": "2026-12-04T02:04:50.141Z"
+  },
+  {
+    "name": "date-fns",
+    "version": "4.4.0",
+    "license": "MIT",
+    "released": "2026-05-29T23:23:42.628Z",
+    "unpackedBytes": 10902084,
+    "repository": "https://github.com/date-fns/date-fns",
+    "source": "https://registry.npmjs.org/date-fns",
+    "consultedAt": "2026-12-04T02:04:50.316Z"
+  },
+  {
+    "name": "chart.js",
+    "version": "4.6.2",
+    "license": "MIT",
+    "released": "2026-11-23T19:22:58.868Z",
+    "unpackedBytes": 6216034,
+    "repository": {
+      "url": "git+https://github.com/chartjs/Chart.js.git",
+      "type": "git"
+    },
+    "homepage": "https://www.chartjs.org",
+    "source": "https://registry.npmjs.org/chart.js",
+    "consultedAt": "2026-12-04T02:04:50.000Z"
+  },
+  {
+    "name": "lucide",
+    "version": "1.87.0",
+    "license": "ISC",
+    "released": "2026-12-03T06:13:16.169Z",
+    "unpackedBytes": 25482041,
+    "repository": {
+      "url": "https://github.com/lucide-icons/lucide.git",
+      "type": "git",
+      "directory": "packages/lucide"
+    },
+    "homepage": "https://lucide.dev",
+    "source": "https://registry.npmjs.org/lucide",
+    "consultedAt": "2026-12-04T02:04:50.131Z"
+  },
+  {
+    "name": "zustand",
+    "version": "5.1.0",
+    "license": "MIT",
+    "released": "2026-11-06T14:07:48.019Z",
+    "unpackedBytes": 111698,
+    "repository": {
+      "url": "git+https://github.com/pmndrs/zustand.git",
+      "type": "git"
+    },
+    "homepage": "https://github.com/pmndrs/zustand",
+    "source": "https://registry.npmjs.org/zustand",
+    "consultedAt": "2026-12-04T02:04:50.017Z"
+  },
+  {
+    "name": "next",
+    "version": "16.5.0",
+    "license": "MIT",
+    "released": "2026-12-02T16:09:24.187Z",
+    "unpackedBytes": 198499622,
+    "repository": {
+      "url": "vercel/next.js",
+      "type": "git"
+    },
+    "homepage": "https://nextjs.org",
+    "source": "https://registry.npmjs.org/next",
+    "consultedAt": "2026-12-04T02:04:50.475Z"
+  },
+  {
+    "name": "@angular/core",
+    "version": "22.3.2",
+    "license": "MIT",
+    "released": "2026-12-01T22:08:36.402Z",
+    "unpackedBytes": 7089598,
+    "repository": {
+      "url": "git+https://github.com/angular/angular.git",
+      "type": "git",
+      "directory": "packages/core"
+    },
+    "homepage": "https://github.com/angular/angular#readme",
+    "source": "https://registry.npmjs.org/%40angular%2Fcore",
+    "consultedAt": "2026-12-04T02:04:50.222Z"
+  },
+  {
+    "name": "vue",
+    "version": "3.5.47",
+    "license": "MIT",
+    "released": "2026-12-03T07:11:49.610Z",
+    "unpackedBytes": 2650714,
+    "repository": {
+      "url": "git+https://github.com/vuejs/core.git",
+      "type": "git"
+    },
+    "homepage": "https://vuejs.org/",
+    "source": "https://registry.npmjs.org/vue",
+    "consultedAt": "2026-12-04T02:04:50.159Z"
+  }
+]
