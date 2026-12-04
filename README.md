@@ -2,6 +2,18 @@
 
 Agendamento de banho, tosa e consulta com cadastro de pets, área do funcionário e acompanhamento até o aviso de pronto para retirada. Dados e preços de demonstração são fictícios.
 
+## Interface Next.js da atividade 3
+
+A interface própria permanece em `apps/web`; a interface com componentes e URLs navegáveis fica em `apps/web-next`. Ambas consomem a mesma API Express. Em um terminal execute `pnpm start` (API e interface própria em 3001); em outro:
+
+```sh
+pnpm dev:web
+```
+
+Abrir [interface Next.js](http://localhost:3000). Para produção local: `pnpm build:web` e `pnpm start:web`. `API_ORIGIN` aponta o proxy Next à API; `WEB_ORIGIN` informa à API a origem permitida da interface. Os padrões são `http://127.0.0.1:3001` e `http://localhost:3000`. Não são segredos. Use a URL localhost indicada ao testar manualmente.
+
+`docker compose up --build -d` executa as duas interfaces e a API: Next.js em 3000 e interface própria/API em 3001. Os dados são compartilhados. Para testar a versão Next com fixture isolada, liberar as portas 3000/3001, compilar e executar `pnpm test:next`. Por exemplo, parar o Compose com `docker compose stop` antes do teste.
+
 ## Execução local
 
 Pré-requisitos: Node.js 24 ou superior e pnpm 11.25.0. Com uma instalação padrão de Node que inclua npm, instale o gerenciador com `npm install -g pnpm@11.25.0`.
@@ -64,5 +76,6 @@ Os testes de API criam bancos isolados em `artifacts/local/`. Testes de navegado
 - [Pesquisa tecnológica](docs/atividade-1/PESQUISA.md), [identidade](docs/atividade-1/IDENTIDADE.md) e [validação pendente com usuários](docs/atividade-1/VALIDACAO.md).
 - [Protótipo HTML](design/prototipo.html) e [Figma original](https://www.figma.com/design/xYH8PBnOlPpn6YOKzXcxWI/Cuidado-Pet---Prot%C3%B3tipo?node-id=2-284).
 - [Contrato da API](docs/atividade-2/API.md).
+- [Comparação das interfaces](docs/atividade-3/COMPARACAO.md).
 
 As licenças de dependências são as declaradas por seus respectivos projetos. A autoria e as condições de uso da logo recebida ainda devem ser confirmadas. O código desta entrega não atribui licença à logo.

@@ -6,7 +6,7 @@ import { createApp } from '../apps/api/src/app.mjs';
 import { seed } from '../apps/api/src/seed.mjs';
 import { browserRuntime } from './browser-runtime.mjs';
 const fixtureId=randomUUID(),password='Senha-ficticia-e2e-2026!',address=`tutor-${fixtureId}@teste.pet`;
-const {app,db}=createApp({databasePath:resolve('artifacts/local',`ui-${fixtureId}.sqlite`),secureCookies:false});
+const {app,db}=createApp({databasePath:resolve('artifacts/local',`ui-${fixtureId}.sqlite`),secureCookies:false,webOrigin:process.env.BROWSER_BASE_URL});
 await seed(db,{DEMO_STAFF_PASSWORD:password});
 const server=await new Promise(r=>{const s=app.listen(Number(process.env.TEST_API_PORT||0),'127.0.0.1',()=>r(s))});
 const base=process.env.BROWSER_BASE_URL||`http://127.0.0.1:${server.address().port}`;

@@ -1,4 +1,18 @@
 services:
+  web:
+    build:
+      context: .
+      dockerfile: apps/web-next/Dockerfile
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      interval: 5s
+      timeout: 3s
+      retries: 10
   api:
     build:
       context: .
@@ -7,6 +21,7 @@ services:
       - "127.0.0.1:3001:3001"
     environment:
       NODE_ENV: development
+      WEB_ORIGIN: http://localhost:3000
       DATABASE_PATH: /app/data/cuidado-pet.sqlite
       DEMO_STAFF_EMAIL: ${DEMO_STAFF_EMAIL:-funcionario@cuidado.pet}
       DEMO_STAFF_PASSWORD: ${DEMO_STAFF_PASSWORD:-}
@@ -15,5 +30,9 @@ services:
     volumes:
       - pet-data:/app/data
     restart: unless-stopped
+    healthcheck:
+      interval: 5s
+      timeout: 3s
+      retries: 10
 volumes:
   pet-data:

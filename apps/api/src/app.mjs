@@ -5,7 +5,7 @@ import { openDatabase } from './db.mjs';
 import { digest, ensure, HttpError } from './domain.mjs';
 import { routes } from './routes.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'../../..');
-export function createApp({databasePath=process.env.DATABASE_PATH||resolve(root,'data/cuidado-pet.sqlite'),secureCookies=process.env.NODE_ENV==='production'}={}){
+export function createApp({databasePath=process.env.DATABASE_PATH||resolve(root,'data/cuidado-pet.sqlite'),secureCookies=process.env.NODE_ENV==='production',webOrigin=process.env.WEB_ORIGIN}={}){
   const db=openDatabase(databasePath),app=express(),cookieOptions={httpOnly:true,sameSite:'lax',secure:secureCookies,path:'/'};
   app.disable('x-powered-by');
   app.use(express.json({limit:'16kb'}));
@@ -13,7 +13,7 @@ export function createApp({databasePath=process.env.DATABASE_PATH||resolve(root,
     res.set('Cache-Control','no-store');
     if(!['GET','HEAD','OPTIONS'].includes(req.method)){
       if(!req.is('application/json')||req.get('X-Requested-With')!=='CuidadoPet')return next(new HttpError(403,'Requisição não permitida.'));
-      const origin=req.get('Origin');if(origin&&origin!==`${req.protocol}://${req.get('Host')}`)return next(new HttpError(403,'Origem não permitida.'));
+      const origin=req.get('Origin');if(origin&&![`${req.protocol}://${req.get('Host')}`,webOrigin].includes(origin))return next(new HttpError(403,'Origem não permitida.'));
       if(!req.body||Array.isArray(req.body))return next(new HttpError(400,'Envie um objeto JSON válido.'));
     }
     const token=req.headers.cookie?.split(';').map(s=>s.trim()).find(s=>s.startsWith('cp_session='))?.slice(11);

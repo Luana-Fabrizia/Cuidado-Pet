@@ -1,0 +1,13 @@
+{
+  "scope": "Somatório de todos os arquivos JS/CSS, não payload de uma rota. Gzip por arquivo. Logo e HTTP excluídos. Build de produção Next com webpack.",
+  "vanilla": {
+    "files": 2,
+    "bytes": 18542,
+    "gzipBytes": 6641
+  },
+  "next": {
+    "files": 23,
+    "bytes": 963263,
+    "gzipBytes": 299348
+  }
+}

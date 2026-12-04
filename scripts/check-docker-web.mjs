@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import { writeFile } from 'node:fs/promises';
+const base=process.env.DOCKER_WEB_TEST_URL||'http://127.0.0.1:3000';
+assert.equal((await fetch(base+'/health')).status,200);
+assert.equal((await fetch(base+'/pets')).status,200);
+assert.equal((await fetch(base+'/rota-inexistente')).status,404);
+const headers={'Content-Type':'application/json','X-Requested-With':'CuidadoPet',Origin:'http://localhost:3000'},email=`next-docker-${randomUUID()}@teste.pet`,password='Senha-ficticia-docker-next!';
+assert.equal((await fetch(base+'/api/auth/register',{method:'POST',headers,body:JSON.stringify({name:'Teste Next Docker',email,password})})).status,201);
+const login=await fetch(base+'/api/auth/login',{method:'POST',headers,body:JSON.stringify({email,password})});assert.equal(login.status,200);
+const cookie=login.headers.get('set-cookie').split(';')[0];
+const services=await fetch(base+'/api/services',{headers:{Cookie:cookie}});assert.equal(services.status,200);assert.equal((await services.json()).services.length,3);
+const result={passed:true,checks:['Next standalone saudável','rota válida 200 e inválida 404','proxy para Express','cadastro e login através do proxy','cookie de sessão preservado','consulta autenticada à API']};
+await writeFile('docs/atividade-3/evidencias/docker.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));

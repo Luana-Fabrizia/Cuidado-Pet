@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "checks": [
+    "Next standalone saudável",
+    "rota válida 200 e inválida 404",
+    "proxy para Express",
+    "cadastro e login através do proxy",
+    "cookie de sessão preservado",
+    "consulta autenticada à API"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "checks": [
+    "rota válida recarregada no teste de navegador",
+    "rota inexistente retorna 404"
+  ]
+}
